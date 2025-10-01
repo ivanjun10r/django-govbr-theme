@@ -1,0 +1,92 @@
+{% extends "govbr/base.html" %}
+
+{% block title %}Serviços - Portal de Exemplo{% endblock %}
+
+{% block header_subtitle %}Serviços disponíveis{% endblock %}
+
+{% block content %}
+    <h1>Nossos Serviços</h1>
+
+    <p class="lead">
+        Conheça os serviços oferecidos pelo Portal de Exemplo.
+    </p>
+
+    <div class="row mt-4">
+        <div class="col-md-6 mb-4">
+            <div class="br-card">
+                <div class="card-header">
+                    <i class="fas fa-search mr-2"></i>Consulta de Processos
+                </div>
+                <div class="card-content">
+                    <p>Consulte processos utilizando nosso sistema integrado.</p>
+                    <ul>
+                        <li>Consulta por número de protocolo</li>
+                        <li>Histórico completo de tramitação</li>
+                        <li>Download de documentos</li>
+                        <li>Acompanhamento em tempo real</li>
+                    </ul>
+                    <a href="{% url 'servicos_consulta' %}" class="br-button primary mt-3">
+                        Acessar Consulta
+                    </a>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-6 mb-4">
+            <div class="br-card">
+                <div class="card-header">
+                    <i class="fas fa-file-upload mr-2"></i>Envio de Documentos
+                </div>
+                <div class="card-content">
+                    <p>Envie documentos de forma segura e rápida.</p>
+                    <ul>
+                        <li>Upload múltiplo de arquivos</li>
+                        <li>Validação automática</li>
+                        <li>Protocolo eletrônico</li>
+                        <li>Notificações por e-mail</li>
+                    </ul>
+                    <button class="br-button primary mt-3" disabled>
+                        Em breve
+                    </button>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-6 mb-4">
+            <div class="br-card">
+                <div class="card-header">
+                    <i class="fas fa-calendar-alt mr-2"></i>Agendamento
+                </div>
+                <div class="card-content">
+                    <p>Agende atendimentos presenciais ou virtuais.</p>
+                    <ul>
+                        <li>Escolha data e horário</li>
+                        <li>Atendimento presencial ou online</li>
+                        <li>Confirmação automática</li>
+                        <li>Lembretes por SMS</li>
+                    </ul>
+                    <button class="br-button primary mt-3" disabled>
+                        Em breve
+                    </button>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-6 mb-4">
+            <div class="br-card">
+                <div class="card-header">
+                    <i class="fas fa-question-circle mr-2"></i>Atendimento
+                </div>
+                <div class="card-content">
+                    <p>Tire suas dúvidas com nossa equipe de suporte.</p>
+                    <ul>
+                        <li>Chat online</li>
+                        <li>FAQ completo</li>
+                        <li>Abertura de chamados</li>
+                        <li>Base de conhecimento</li>
+                    </ul>
+                    <button class="br-button primary mt-3" disabled>
+                        Em breve
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+{% endblock %}

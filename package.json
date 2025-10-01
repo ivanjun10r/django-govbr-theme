@@ -1,0 +1,25 @@
+{
+  "name": "django-govbr-theme",
+  "version": "0.1.0",
+  "description": "GovBR Design System assets for Django",
+  "private": true,
+  "scripts": {
+    "install-govbr": "npm install"
+  },
+  "dependencies": {
+    "@govbr-ds/core": "^3.6.2"
+  },
+  "devDependencies": {},
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/ivanjun10r/django_govbr_theme.git"
+  },
+  "keywords": [
+    "django",
+    "govbr",
+    "design-system",
+    "theme"
+  ],
+  "author": "Ivan Medeiros Jr. <ivsmjunior@gmail.com>",
+  "license": "MIT"
+}

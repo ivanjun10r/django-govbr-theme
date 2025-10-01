@@ -1,0 +1,60 @@
+{% extends "govbr/base.html" %}
+
+{% block title %}História - Sobre - Portal de Exemplo{% endblock %}
+
+{% block header_subtitle %}Nossa trajetória{% endblock %}
+
+{% block content %}
+    <h1>Nossa História</h1>
+
+    <p class="lead">
+        Uma jornada de dedicação ao desenvolvimento de soluções digitais para o governo.
+    </p>
+
+    <div class="mt-4">
+        <h2>2024 - O Começo</h2>
+        <p>
+            O projeto <strong>Django GovBR Theme</strong> nasceu da necessidade de facilitar
+            a implementação do GovBR Design System em aplicações Django governamentais.
+        </p>
+
+        <h2 class="mt-4">2025 - Evolução</h2>
+        <p>
+            Com feedback da comunidade, o projeto evoluiu para incluir:
+        </p>
+        <ul>
+            <li>Suporte completo para Django 4.2 LTS, 5.0 e 5.1</li>
+            <li>Compatibilidade com Python 3.10 até 3.13</li>
+            <li>Componentes modulares e reutilizáveis</li>
+            <li>Sistema de autenticação integrado</li>
+            <li>Layout configurável (largura fixa e fluida)</li>
+        </ul>
+
+        <h2 class="mt-4">Futuro</h2>
+        <p>
+            Nossos próximos passos incluem:
+        </p>
+        <ul>
+            <li>Renderização automática de formulários Django com estilos GovBR</li>
+            <li>Mais templates prontos (dashboard, tabelas, relatórios)</li>
+            <li>Widgets customizados para campos de formulário</li>
+            <li>Integração com gov.br (autenticação única)</li>
+        </ul>
+    </div>
+
+    <div class="br-message info mt-5" role="alert">
+        <div class="icon">
+            <i class="fas fa-info-circle" aria-hidden="true"></i>
+        </div>
+        <div class="content">
+            <strong>Projeto Open Source:</strong> Contribuições são bem-vindas!
+            Visite nosso repositório no GitHub.
+        </div>
+    </div>
+
+    <div class="mt-5">
+        <a href="{% url 'sobre' %}" class="br-button secondary">
+            <i class="fas fa-arrow-left mr-2"></i>Voltar para Sobre
+        </a>
+    </div>
+{% endblock %}

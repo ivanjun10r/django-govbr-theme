@@ -1,0 +1,58 @@
+{% extends "govbr/base.html" %}
+
+{% block title %}Sobre - Portal de Exemplo{% endblock %}
+
+{% block header_subtitle %}Conheça mais sobre nosso portal{% endblock %}
+
+{% block content %}
+    <h1>Sobre Nós</h1>
+
+    <p class="lead">
+        Bem-vindo à página institucional do Portal de Exemplo, desenvolvido com
+        <strong>Django GovBR Theme</strong>.
+    </p>
+
+    <h2>Navegue pelas seções</h2>
+    <div class="row mt-4">
+        <div class="col-md-6 mb-3">
+            <div class="br-card">
+                <div class="card-header">
+                    <i class="fas fa-users mr-2"></i>Nossa Equipe
+                </div>
+                <div class="card-content">
+                    <p>Conheça as pessoas que fazem este projeto acontecer.</p>
+                    <a href="{% url 'sobre_equipe' %}" class="br-button primary mt-3">
+                        Ver Equipe
+                    </a>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-6 mb-3">
+            <div class="br-card">
+                <div class="card-header">
+                    <i class="fas fa-book mr-2"></i>Nossa História
+                </div>
+                <div class="card-content">
+                    <p>Saiba como começamos e para onde estamos indo.</p>
+                    <a href="{% url 'sobre_historia' %}" class="br-button primary mt-3">
+                        Ver História
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <h2 class="mt-5">Missão e Valores</h2>
+    <p>
+        Nossa missão é fornecer um template Django completo e funcional que facilite
+        a implementação do GovBR Design System em aplicações governamentais.
+    </p>
+
+    <h3>Nossos Valores</h3>
+    <ul>
+        <li><strong>Acessibilidade:</strong> Design inclusivo para todos os cidadãos</li>
+        <li><strong>Transparência:</strong> Código aberto e bem documentado</li>
+        <li><strong>Qualidade:</strong> Aderência aos padrões do governo</li>
+        <li><strong>Inovação:</strong> Melhoria contínua do produto</li>
+    </ul>
+{% endblock %}

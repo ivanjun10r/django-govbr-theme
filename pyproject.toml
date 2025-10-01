@@ -1,0 +1,161 @@
+[project]
+name = "django-govbr-theme"
+version = "0.1.0"
+description = "Biblioteca Django para integração com o GovBR Design System."
+readme = "README.md"
+authors = [
+  {name = "Ivan Medeiros Jr.", email = "ivsmjunior@gmail.com"}
+]
+maintainers = [
+  {name = "Ivan Medeiros Jr.", email = "ivsmjunior@gmail.com"}
+]
+classifiers = [
+    # Status de desenvolvimento
+    "Development Status :: 4 - Beta",
+
+    # Público-alvo
+    "Intended Audience :: Developers",
+    "Topic :: Software Development :: Libraries :: Python Modules",
+
+    # Ambiente
+    "Environment :: Web Environment",
+    "Framework :: Django",
+    "Framework :: Django :: 4.2",
+    "Framework :: Django :: 5.0",
+    "Framework :: Django :: 5.1",
+
+    # Licença
+    "License :: OSI Approved :: MIT License",
+
+    # Sistema Operacional
+    "Operating System :: OS Independent",
+
+    # Versões do Python
+    "Programming Language :: Python",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Programming Language :: Python :: 3 :: Only",
+
+    # Tópicos
+    "Topic :: Internet :: WWW/HTTP",
+    "Topic :: Internet :: WWW/HTTP :: Dynamic Content",
+
+    # Idioma
+    "Natural Language :: Portuguese (Brazilian)",
+]
+license = {text = "MIT"}
+dependencies = [
+  "django>=4.2,<6.0",  # Suporta Django 4.2 LTS, 5.0 e 5.1
+  "typer"
+]
+requires-python = ">=3.10,<3.14"  # Python 3.10 até 3.13
+
+[project.optional-dependencies]
+test = [
+    "coverage",  # testing
+    "pytest",  # testing
+    "ruff",  # linting
+    "ty", # checking types
+    "ipdb", # debugging
+]
+dev = [
+    "bump-my-version",  # version management
+    "pre-commit",  # git hooks for code quality
+    "tox",  # test automation and environment management
+    "djlint",  # template linting and formatting
+]
+
+[project.urls]
+bugs = "https://github.com/ivanjun10r/django_govbr_theme/issues"
+changelog = "https://github.com/ivanjun10r/django_govbr_theme/blob/master/changelog.md"
+homepage = "https://github.com/ivanjun10r/django_govbr_theme"
+
+[project.scripts]
+django_govbr_theme = "django_govbr_theme.cli:app"
+
+[tool.ty]
+# All rules are enabled as "error" by default; no need to specify unless overriding.
+# Example override: relax a rule for the entire project (uncomment if needed).
+# rules.TY015 = "warn"  # For invalid-argument-type, warn instead of error.
+
+[tool.ruff]
+# Comprimento máximo de linha (padrão Black: 88, mas 120 é comum em projetos Django)
+line-length = 120
+
+# Versão mínima do Python (CRÍTICO: garante compatibilidade com Python 3.10+)
+# Todas as verificações UP (pyupgrade) usam essa versão como referência
+target-version = "py310"
+
+[tool.ruff.lint]
+# Regras selecionadas - configuração enxuta mas robusta
+select = [
+    "E",     # pycodestyle errors
+    "W",     # pycodestyle warnings
+    "F",     # Pyflakes (erros lógicos)
+    "I",     # isort (organização de imports)
+    "B",     # flake8-bugbear (bugs comuns)
+    "UP",    # pyupgrade (modernização para Python 3.10+, RESPEITA target-version)
+    "C4",    # flake8-comprehensions (list/dict comprehensions)
+    "DJ",    # flake8-django (boas práticas Django)
+    "SIM",   # flake8-simplify (simplificações)
+    "YTT",   # flake8-2020 (detecta sys.version comparisons incorretas)
+    "TID",   # flake8-tidy-imports (detecta imports problemáticos)
+]
+
+# Ignorar regras específicas (opcional, ajuste conforme necessário)
+ignore = [
+    "E501",  # Line too long (deixar o formatador lidar com isso)
+]
+
+[tool.ruff.lint.isort]
+# Configuração do isort para Django
+known-first-party = ["django_govbr_theme"]
+section-order = ["future", "standard-library", "third-party", "first-party", "local-folder"]
+
+[tool.bandit]
+# Configuração do Bandit para verificação de segurança
+exclude_dirs = ["tests", "example_project"]
+skips = ["B101", "B404", "B603"]  # B101: assert, B404: subprocess import, B603: subprocess sem shell (seguro)
+
+[tool.coverage.run]
+# Configuração de cobertura de testes
+source = ["src"]
+omit = [
+    "*/tests/*",
+    "*/test_*.py",
+    "*/__main__.py",
+    "*/example_project/*",
+]
+
+[tool.coverage.report]
+# Relatório de cobertura
+exclude_lines = [
+    "pragma: no cover",
+    "def __repr__",
+    "raise AssertionError",
+    "raise NotImplementedError",
+    "if __name__ == .__main__.:",
+    "if TYPE_CHECKING:",
+    "@abstractmethod",
+]
+
+[tool.djlint]
+# Configuração do djLint para templates Django
+profile = "django"  # Usa regras específicas para Django
+indent = 2  # Indentação de 2 espaços (padrão GovBR DS)
+max_line_length = 120  # Consistente com Ruff
+format_css = true  # Formata CSS dentro de <style>
+format_js = true  # Formata JS dentro de <script>
+ignore = "H006,H021,H030,H031"  # Ignora regras específicas (ver abaixo)
+
+# Regras ignoradas:
+# H006: img tag should have height and width attributes (opcional para responsivo)
+# H021: Inline styles should be avoided (aceitável para utility styles como z-index)
+# H030: Consider adding a meta description (não aplicável a components)
+# H031: Consider adding meta keywords (deprecated)
+
+[tool.uv]
+package = true

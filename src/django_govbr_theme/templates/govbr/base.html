@@ -1,0 +1,136 @@
+{% load static govbr_tags %}
+<!DOCTYPE html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta http-equiv="X-UA-Compatible" content="ie=edge">
+    <title>
+      {% block title %}
+        Portal GovBR
+      {% endblock title %}
+    </title>
+    <!-- Fonte Rawline -->
+    <link rel="stylesheet"
+          href="https://cdngovbr-ds.estaleiro.serpro.gov.br/design-system/fonts/rawline/css/rawline.css">
+    <!-- Fonte Raleway -->
+    <link rel="stylesheet"
+          href="https://fonts.googleapis.com/css?family=Raleway:300,400,500,600,700,800,900&display=swap">
+    <!-- CSS do GovBR Design System -->
+    <link rel="stylesheet" href="{% static 'govbr/core/core.min.css' %}">
+    <!-- Font Awesome -->
+    <link rel="stylesheet"
+          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.11.2/css/all.min.css">
+    <!-- CSS Customizado GovBR Theme -->
+    <style>
+        /* Fix z-index: Dropdowns do header devem ficar acima de outros elementos */
+        .br-header .header-top .br-list[role="menu"],
+        .br-header .header-top .br-list.show,
+        .br-header .header-avatar .br-list {
+            z-index: 9999 !important;
+        }
+    </style>
+    {% block extra_css %}
+    {% endblock extra_css %}
+  </head>
+  <body>
+    <div class="template-base">
+      <!-- Skip Links (Acessibilidade) -->
+      {% block skiplinks %}
+        <nav class="br-skiplink" role="menubar">
+          <a class="br-item" href="#main-content" role="menuitem" accesskey="1">
+            Ir para o conteúdo <span aria-hidden="true">(1/4)</span>
+            <span aria-hidden="true" class="br-tag text ml-1">1</span>
+          </a>
+          <a class="br-item"
+             href="#header-navigation"
+             role="menuitem"
+             accesskey="2">
+            Ir para o menu <span aria-hidden="true">(2/4)</span>
+            <span aria-hidden="true" class="br-tag text ml-1">2</span>
+          </a>
+          <a class="br-item" href="#main-searchbox" role="menuitem" accesskey="3">
+            Ir para a busca <span aria-hidden="true">(3/4)</span>
+            <span aria-hidden="true" class="br-tag text ml-1">3</span>
+          </a>
+          <a class="br-item" href="#footer" role="menuitem" accesskey="4">
+            Ir para o rodapé <span aria-hidden="true">(4/4)</span>
+            <span aria-hidden="true" class="br-tag text ml-1">4</span>
+          </a>
+        </nav>
+      {% endblock skiplinks %}
+      <!-- Header -->
+      {% block header %}
+        {% govbr_header %}
+      {% endblock header %}
+      <!-- Menu Lateral (FORA do main) -->
+      {% block menu %}
+        <div class="br-menu" id="main-navigation">
+          {% block navigation %}
+            {% govbr_menu %}
+          {% endblock navigation %}
+        </div>
+      {% endblock menu %}
+      <!-- Mensagens Django (FORA do main, MAS dentro do container) -->
+      {% block messages %}
+        {% if messages %}
+          <div class="{{ GOVBR_CONTAINER_CLASS }}">
+            {% for message in messages %}
+              <div class="br-message {{ message.tags }}" role="alert">
+                <div class="icon">
+                  {% if message.tags == 'error' or message.tags == 'danger' %}
+                    <i class="fas fa-times-circle" aria-hidden="true"></i>
+                  {% elif message.tags == 'warning' %}
+                    <i class="fas fa-exclamation-triangle" aria-hidden="true"></i>
+                  {% elif message.tags == 'info' %}
+                    <i class="fas fa-info-circle" aria-hidden="true"></i>
+                  {% else %}
+                    <i class="fas fa-check-circle" aria-hidden="true"></i>
+                  {% endif %}
+                </div>
+                <div class="content">{{ message }}</div>
+                <div class="close">
+                  <button class="br-button circle small"
+                          type="button"
+                          aria-label="Fechar"
+                          data-dismiss="message">
+                    <i class="fas fa-times" aria-hidden="true"></i>
+                  </button>
+                </div>
+              </div>
+            {% endfor %}
+          </div>
+        {% endif %}
+      {% endblock messages %}
+      <!-- Main (SEM menu dentro) -->
+      {% block main %}
+        <main class="d-flex flex-fill mb-5" id="main">
+          <div class="{{ GOVBR_CONTAINER_CLASS }} d-flex">
+            <div class="row">
+              <div class="col mb-5">
+                <!-- Breadcrumb -->
+                {% block breadcrumb %}
+                  {% govbr_breadcrumb %}
+                {% endblock breadcrumb %}
+                <!-- Área de Conteúdo -->
+                <div class="main-content pl-sm-3 mt-4" id="main-content">
+                  {% block content %}
+                  {% endblock content %}
+                </div>
+              </div>
+            </div>
+          </div>
+        </main>
+      {% endblock main %}
+      <!-- Footer -->
+      {% block footer %}
+        {% govbr_footer %}
+      {% endblock footer %}
+    </div>
+    <!-- JavaScript do GovBR Design System (ORDEM IMPORTA!) -->
+    <script src="{% static 'govbr/core/core-init.js' %}"></script>
+    <script src="{% static 'govbr/core/core.min.js' %}"></script>
+    {% block extra_js %}
+    {% endblock extra_js %}
+  </body>
+</html>

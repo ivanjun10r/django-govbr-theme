@@ -1,0 +1,79 @@
+# Configuração do Pre-commit para Django GovBR Theme
+# Veja https://pre-commit.com para mais informações
+
+# Executar antes de cada commit para garantir qualidade do código
+
+repos:
+  # Hooks básicos de verificação
+  - repo: https://github.com/pre-commit/pre-commit-hooks
+    rev: v5.0.0
+    hooks:
+      # Verifica sintaxe YAML
+      - id: check-yaml
+      # Verifica sintaxe TOML
+      - id: check-toml
+      # Verifica sintaxe JSON
+      - id: check-json
+      # Remove espaços em branco no final das linhas
+      - id: trailing-whitespace
+      # Garante nova linha no final dos arquivos
+      - id: end-of-file-fixer
+      # Verifica se arquivos grandes foram adicionados acidentalmente
+      - id: check-added-large-files
+        args: ['--maxkb=1000']
+      # Verifica merge conflicts não resolvidos
+      - id: check-merge-conflict
+      # Verifica se há código Python válido
+      - id: check-ast
+
+  # Ruff - Linter e formatter (substitui black, isort, flake8)
+  - repo: https://github.com/astral-sh/ruff-pre-commit
+    rev: v0.8.4
+    hooks:
+      # Executar linter
+      - id: ruff
+        args: [--fix]  # Auto-corrige o que for possível
+        types_or: [python, pyi]
+      # Executar formatter
+      - id: ruff-format
+        types_or: [python, pyi]
+
+  # Verifica ordem de imports (adicional ao ruff, mais rigoroso)
+  - repo: https://github.com/pycqa/isort
+    rev: 6.0.1
+    hooks:
+      - id: isort
+        name: isort (python)
+        args: ["--profile", "black", "--line-length", "120"]
+
+  # Verifica segurança do código Python
+  - repo: https://github.com/PyCQA/bandit
+    rev: 1.7.10
+    hooks:
+      - id: bandit
+        args: ['-c', 'pyproject.toml']
+        additional_dependencies: ['bandit[toml]']
+        exclude: ^tests/
+
+  # djLint - Linter e formatador para templates Django
+  - repo: https://github.com/Riverside-Healthcare/djLint
+    rev: v1.36.4
+    hooks:
+      # Verifica formatação dos templates
+      - id: djlint-reformat-django
+        name: djlint (format templates)
+        files: ^src/django_govbr_theme/templates/.*\.html$
+        types_or: [html]
+      # Verifica qualidade/erros nos templates
+      - id: djlint-django
+        name: djlint (lint templates)
+        files: ^src/django_govbr_theme/templates/.*\.html$
+        types_or: [html]
+
+# Configuração global
+default_language_version:
+  python: python3.12
+
+# Executar em paralelo para velocidade
+default_stages: [pre-commit]
+fail_fast: false  # Continua verificando mesmo se um hook falhar

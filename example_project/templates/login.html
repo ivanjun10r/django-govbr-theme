@@ -1,0 +1,127 @@
+{% extends "govbr/base.html" %}
+{% load static %}
+
+{% block title %}Login - Portal GovBR{% endblock %}
+
+{% block header_subtitle %}Entre com suas credenciais{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-lg-6 col-md-8">
+        <div class="br-card">
+            <div class="card-header">
+                <div class="d-flex align-items-center">
+                    <span class="br-avatar bg-blue-warm-vivid-70 mr-3">
+                        <i class="fas fa-user" aria-hidden="true"></i>
+                    </span>
+                    <div>
+                        <div class="text-weight-semi-bold text-up-02">Login</div>
+                        <div class="text-down-01 text-medium">Entre com suas credenciais</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card-content p-4">
+                {% if form.non_field_errors %}
+                <div class="br-message danger" role="alert">
+                    <div class="icon">
+                        <i class="fas fa-times-circle" aria-hidden="true"></i>
+                    </div>
+                    <div class="content">
+                        {{ form.non_field_errors }}
+                    </div>
+                </div>
+                {% endif %}
+
+                <form method="post" action="{% url 'login' %}">
+                    {% csrf_token %}
+
+                    <!-- Campo Username -->
+                    <div class="mb-3">
+                        <div class="br-input {% if form.username.errors %}danger{% endif %}">
+                            <label for="id_username">Usuário</label>
+                            <input
+                                id="id_username"
+                                name="username"
+                                type="text"
+                                value="{{ form.username.value|default:'' }}"
+                                placeholder="Digite seu nome de usuário"
+                                required
+                                autofocus
+                            />
+                            {% if form.username.errors %}
+                            <div class="feedback danger" role="alert">
+                                <i class="fas fa-times-circle" aria-hidden="true"></i>
+                                {{ form.username.errors.0 }}
+                            </div>
+                            {% endif %}
+                        </div>
+                    </div>
+
+                    <!-- Campo Password -->
+                    <div class="mb-3">
+                        <div class="br-input input-button {% if form.password.errors %}danger{% endif %}">
+                            <label for="id_password">Senha</label>
+                            <input
+                                id="id_password"
+                                name="password"
+                                type="password"
+                                placeholder="Digite sua senha"
+                                required
+                            />
+                            <button class="br-button" type="button" aria-label="Exibir senha" role="switch" aria-checked="false">
+                                <i class="fas fa-eye" aria-hidden="true"></i>
+                            </button>
+                            {% if form.password.errors %}
+                            <div class="feedback danger" role="alert">
+                                <i class="fas fa-times-circle" aria-hidden="true"></i>
+                                {{ form.password.errors.0 }}
+                            </div>
+                            {% endif %}
+                        </div>
+                    </div>
+
+                    <!-- Campo Remember Me (opcional) -->
+                    <div class="mb-4">
+                        <div class="br-checkbox">
+                            <input id="remember-me" name="remember-me" type="checkbox" />
+                            <label for="remember-me">Lembrar-me neste dispositivo</label>
+                        </div>
+                    </div>
+
+                    <!-- Botões -->
+                    <div class="d-flex justify-content-between align-items-center">
+                        <button class="br-button primary" type="submit">
+                            <i class="fas fa-sign-in-alt mr-1" aria-hidden="true"></i>
+                            Entrar
+                        </button>
+                        <a href="{% url 'home' %}" class="br-button secondary">
+                            Cancelar
+                        </a>
+                    </div>
+
+                    <input type="hidden" name="next" value="{{ next }}" />
+                </form>
+
+                <!-- Links Adicionais -->
+                <div class="mt-4 pt-3 border-top">
+                    <div class="text-center text-down-01">
+                        <p class="mb-2">Não tem uma conta? <a href="#">Criar conta</a></p>
+                        <p class="mb-0"><a href="#">Esqueceu sua senha?</a></p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Informações de Ajuda -->
+        <div class="br-message info mt-3" role="alert">
+            <div class="icon">
+                <i class="fas fa-info-circle" aria-hidden="true"></i>
+            </div>
+            <div class="content">
+                <strong>Para testar:</strong> Use o superusuário criado com <code>python manage.py createsuperuser</code>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

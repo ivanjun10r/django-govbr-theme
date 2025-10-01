@@ -1,0 +1,42 @@
+[tool.bumpversion]
+current_version = "0.1.0"
+parse = "(?P<major>\\d+)\\.(?P<minor>\\d+)\\.(?P<patch>\\d+)"
+serialize = ["{major}.{minor}.{patch}"]
+search = "{current_version}"
+replace = "{new_version}"
+regex = false
+ignore_missing_version = false
+ignore_missing_files = false
+tag = true
+sign_tags = false
+tag_name = "v{new_version}"
+tag_message = "Bump version: {current_version} → {new_version}"
+allow_dirty = false
+commit = true
+message = "Bump version: {current_version} → {new_version}"
+commit_args = ""
+
+# Atualiza a versão no pyproject.toml
+[[tool.bumpversion.files]]
+filename = "pyproject.toml"
+search = 'version = "{current_version}"'
+replace = 'version = "{new_version}"'
+
+# Atualiza a versão no __init__.py
+[[tool.bumpversion.files]]
+filename = "src/django_govbr_theme/__init__.py"
+search = "__version__ = '{current_version}'"
+replace = "__version__ = '{new_version}'"
+
+# Atualiza o link [Não publicado] no CHANGELOG.md
+[[tool.bumpversion.files]]
+filename = "CHANGELOG.md"
+search = "[Não publicado]: https://github.com/ivanjun10r/django_govbr_theme/compare/v{current_version}...HEAD"
+replace = "[Não publicado]: https://github.com/ivanjun10r/django_govbr_theme/compare/v{new_version}...HEAD"
+
+# Adiciona nova linha de comparação no CHANGELOG.md
+[[tool.bumpversion.files]]
+filename = "CHANGELOG.md"
+search = "[{current_version}]: https://github.com/ivanjun10r/django_govbr_theme/releases/tag/v{current_version}"
+replace = """[{new_version}]: https://github.com/ivanjun10r/django_govbr_theme/compare/v{current_version}...v{new_version}
+[{current_version}]: https://github.com/ivanjun10r/django_govbr_theme/releases/tag/v{current_version}"""

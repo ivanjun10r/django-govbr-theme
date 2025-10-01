@@ -1,0 +1,84 @@
+{% load static %}
+<div class="menu-container">
+  <div class="menu-panel">
+    <!-- Header do Menu -->
+    <div class="menu-header">
+      <div class="menu-title">
+        {% if GOVBR_LOGO_URL %}<img src="{{ GOVBR_LOGO_URL }}" alt="{{ GOVBR_PORTAL_NAME }}">{% endif %}
+        <span>{{ GOVBR_PORTAL_NAME }}</span>
+      </div>
+      <div class="menu-close">
+        <button class="br-button circle"
+                type="button"
+                aria-label="Fechar o menu"
+                data-dismiss="menu">
+          <i class="fas fa-times" aria-hidden="true"></i>
+        </button>
+      </div>
+    </div>
+    <!-- Corpo do Menu -->
+    <nav class="menu-body" role="tree">
+      {% if menu_items %}
+        {% for item in menu_items %}
+          {% if item.children %}
+            <div class="menu-folder">
+              <a class="menu-item"
+                 href="{{ item.url }}"
+                 role="treeitem"
+                 {% if item.is_active %}aria-current="page"{% endif %}>
+                {% if item.icon %}<span class="icon"><i class="{{ item.icon }}" aria-hidden="true"></i></span>{% endif %}
+                <span class="content">{{ item.label }}</span>
+              </a>
+              <ul>
+                {% for child in item.children %}
+                  <li>
+                    <a class="menu-item"
+                       href="{{ child.url }}"
+                       role="treeitem"
+                       {% if child.is_active %}aria-current="page"{% endif %}>
+                      {% if child.icon %}<span class="icon"><i class="{{ child.icon }}" aria-hidden="true"></i></span>{% endif %}
+                      <span class="content">{{ child.label }}</span>
+                    </a>
+                  </li>
+                {% endfor %}
+              </ul>
+            </div>
+          {% else %}
+            <a class="menu-item{% if item.divider %} divider{% endif %}"
+               href="{{ item.url }}"
+               role="treeitem"
+               {% if item.is_active %}aria-current="page"{% endif %}>
+              {% if item.icon %}<span class="icon"><i class="{{ item.icon }}" aria-hidden="true"></i></span>{% endif %}
+              <span class="content">{{ item.label }}</span>
+            </a>
+          {% endif %}
+        {% endfor %}
+      {% endif %}
+    </nav>
+    <!-- Footer do Menu -->
+    <div class="menu-footer">
+      {% if GOVBR_MENU_FOOTER_LOGOS %}
+        <div class="menu-logos">
+          {% for logo in GOVBR_MENU_FOOTER_LOGOS %}<img src="{{ logo }}" alt="Logo">{% endfor %}
+        </div>
+      {% endif %}
+      {% if GOVBR_MENU_FOOTER_LINKS %}
+        <div class="menu-links">
+          {% for link in GOVBR_MENU_FOOTER_LINKS %}
+            <a href="{{ link.url }}">
+              <span class="mr-1">{{ link.label }}</span>
+              <i class="fas fa-external-link-square-alt" aria-hidden="true"></i>
+            </a>
+          {% endfor %}
+        </div>
+      {% endif %}
+      {% include "govbr/components/social_network.html" %}
+      {% if GOVBR_MENU_FOOTER_INFO %}
+        <div class="menu-info">
+          <div class="text-center text-down-01">{{ GOVBR_MENU_FOOTER_INFO|safe }}</div>
+        </div>
+      {% endif %}
+    </div>
+  </div>
+  <div class="menu-scrim" data-dismiss="menu" tabindex="0"></div>
+</div>

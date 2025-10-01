@@ -1,0 +1,16 @@
+<li class="crumb{% if root %} home{% endif %}"
+    {% if active %}data-active="active"{% endif %}>
+  {% if not root %}<i class="icon fas fa-chevron-right"></i>{% endif %}
+  {% if active %}
+    <span tabindex="0" aria-current="page">{{ label }}</span>
+  {% else %}
+    {% if root %}
+      <a href="{{ url }}" class="br-button circle" aria-label="{{ label }}">
+        <span class="sr-only">{{ label }}</span>
+        <i class="fas fa-home"></i>
+      </a>
+    {% else %}
+      <a href="{{ url }}">{{ label }}</a>
+    {% endif %}
+  {% endif %}
+</li>

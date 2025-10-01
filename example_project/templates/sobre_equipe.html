@@ -1,0 +1,64 @@
+{% extends "govbr/base.html" %}
+
+{% block title %}Equipe - Sobre - Portal de Exemplo{% endblock %}
+
+{% block header_subtitle %}Conheça nossa equipe{% endblock %}
+
+{% block content %}
+    <h1>Nossa Equipe</h1>
+
+    <p class="lead">
+        Conheça as pessoas dedicadas que trabalham para tornar este projeto uma realidade.
+    </p>
+
+    <div class="row mt-4">
+        <div class="col-md-4 mb-4">
+            <div class="br-card">
+                <div class="card-content text-center">
+                    <div class="br-avatar size-large mx-auto mb-3">
+                        <span class="content bg-blue-warm-vivid-70 text-pure-0">
+                            JD
+                        </span>
+                    </div>
+                    <h3 class="h5">João Developer</h3>
+                    <p class="text-muted">Desenvolvedor Full Stack</p>
+                    <p>Responsável pela implementação do backend Django e integração com GovBR DS.</p>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-4 mb-4">
+            <div class="br-card">
+                <div class="card-content text-center">
+                    <div class="br-avatar size-large mx-auto mb-3">
+                        <span class="content bg-orange-vivid-30 text-pure-0">
+                            MS
+                        </span>
+                    </div>
+                    <h3 class="h5">Maria Silva</h3>
+                    <p class="text-muted">Designer UX/UI</p>
+                    <p>Garante que a interface siga as diretrizes de acessibilidade e usabilidade.</p>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-4 mb-4">
+            <div class="br-card">
+                <div class="card-content text-center">
+                    <div class="br-avatar size-large mx-auto mb-3">
+                        <span class="content bg-green-cool-vivid-50 text-pure-0">
+                            PO
+                        </span>
+                    </div>
+                    <h3 class="h5">Pedro Oliveira</h3>
+                    <p class="text-muted">Analista de Qualidade</p>
+                    <p>Realiza testes e garante a qualidade do código e da documentação.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="mt-5">
+        <a href="{% url 'sobre' %}" class="br-button secondary">
+            <i class="fas fa-arrow-left mr-2"></i>Voltar para Sobre
+        </a>
+    </div>
+{% endblock %}

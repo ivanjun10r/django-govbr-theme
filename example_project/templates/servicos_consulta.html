@@ -1,0 +1,99 @@
+{% extends "govbr/base.html" %}
+
+{% block title %}Consulta de Processos - Serviços - Portal de Exemplo{% endblock %}
+
+{% block header_subtitle %}Consulte seus processos{% endblock %}
+
+{% block content %}
+    <h1>Consulta de Processos</h1>
+
+    <p class="lead">
+        Acompanhe a situação dos seus processos de forma rápida e segura.
+    </p>
+
+    <div class="row mt-4">
+        <div class="col-lg-8">
+            <div class="br-card">
+                <div class="card-header">Formulário de Consulta</div>
+                <div class="card-content">
+                    <form>
+                        <div class="row">
+                            <div class="col-md-8 mb-3">
+                                <div class="br-input">
+                                    <label for="numero-processo">Número do Processo</label>
+                                    <input
+                                        id="numero-processo"
+                                        type="text"
+                                        placeholder="0000000-00.0000.0.00.0000"
+                                        pattern="\d{7}-\d{2}\.\d{4}\.\d\.\d{2}\.\d{4}"
+                                    >
+                                </div>
+                            </div>
+                            <div class="col-md-4 mb-3">
+                                <div class="br-input">
+                                    <label for="ano">Ano</label>
+                                    <input id="ano" type="number" placeholder="2025" min="2000" max="2100">
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="mb-3">
+                            <div class="br-input">
+                                <label for="cpf-cnpj">CPF/CNPJ do Interessado</label>
+                                <input id="cpf-cnpj" type="text" placeholder="000.000.000-00">
+                            </div>
+                        </div>
+
+                        <div class="br-checkbox mb-3">
+                            <input id="termos" type="checkbox">
+                            <label for="termos">
+                                Li e aceito os <a href="#">termos de uso</a> do serviço de consulta
+                            </label>
+                        </div>
+
+                        <div class="d-flex gap-2">
+                            <button type="submit" class="br-button primary">
+                                <i class="fas fa-search mr-2"></i>Consultar
+                            </button>
+                            <button type="reset" class="br-button secondary">
+                                <i class="fas fa-eraser mr-2"></i>Limpar
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-lg-4">
+            <div class="br-card">
+                <div class="card-header">
+                    <i class="fas fa-info-circle mr-2"></i>Informações
+                </div>
+                <div class="card-content">
+                    <h3 class="h6">Como consultar?</h3>
+                    <p class="text-small">
+                        Para consultar um processo, você precisa informar o número
+                        completo ou o CPF/CNPJ do interessado.
+                    </p>
+
+                    <h3 class="h6 mt-3">Formato do número</h3>
+                    <p class="text-small">
+                        O número do processo segue o padrão:
+                        <code>0000000-00.0000.0.00.0000</code>
+                    </p>
+
+                    <h3 class="h6 mt-3">Horário de atualização</h3>
+                    <p class="text-small">
+                        Os dados são atualizados diariamente às 6h, 12h e 18h.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="mt-5">
+        <a href="{% url 'servicos' %}" class="br-button secondary">
+            <i class="fas fa-arrow-left mr-2"></i>Voltar para Serviços
+        </a>
+    </div>
+{% endblock %}

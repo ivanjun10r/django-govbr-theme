@@ -1,0 +1,52 @@
+{% load static %}
+<footer class="br-footer" id="footer">
+  <div class="{{ GOVBR_CONTAINER_CLASS }}">
+    {% if GOVBR_FOOTER_LINKS %}
+      <div class="br-list horizontal"
+           data-toggle="data-toggle"
+           data-sub="data-sub">
+        {% for column in GOVBR_FOOTER_LINKS %}
+          <div class="col-2">
+            <a class="br-item header" href="#">
+              <div class="content text-down-01 text-bold text-uppercase">{{ column.title }}</div>
+              <div class="support">
+                <i class="fas fa-angle-down" aria-hidden="true"></i>
+              </div>
+            </a>
+            <div class="br-list">
+              <span class="br-divider d-md-none"></span>
+              {% for link in column.links %}
+                <a class="br-item"
+                   href="{{ link.url }}"
+                   {% if link.target %}target="{{ link.target }}"{% endif %}>
+                  <div class="content">{{ link.label }}</div>
+                  {% if link.target == '_blank' %}<span class="sr-only">(abre em nova janela)</span>{% endif %}
+                </a>
+              {% endfor %}
+              <span class="br-divider d-md-none"></span>
+            </div>
+          </div>
+        {% endfor %}
+      </div>
+    {% endif %}
+    {% if GOVBR_SOCIAL_LINKS %}
+      <div class="d-none d-sm-block">
+        <div class="row align-items-end justify-content-between py-5">
+          <div class="col">{% include "govbr/components/social_network.html" %}</div>
+        </div>
+      </div>
+    {% endif %}
+  </div>
+  <span class="br-divider my-3"></span>
+  <div class="container-lg">
+    <div class="info">
+      <div class="text-down-01 text-medium pb-3">
+        {% if GOVBR_FOOTER_INFO %}
+          {{ GOVBR_FOOTER_INFO|safe }}
+        {% else %}
+          Texto destinado a exibição de informações relacionadas à <strong><a href="#">licença de uso</a></strong>.
+        {% endif %}
+      </div>
+    </div>
+  </div>
+</footer>

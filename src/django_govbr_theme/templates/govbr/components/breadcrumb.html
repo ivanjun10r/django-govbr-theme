@@ -1,0 +1,25 @@
+{% if items %}
+  <nav class="br-breadcrumb">
+    <ol class="crumb-list" role="list">
+      {% for item in items %}
+        {% if item.is_home %}
+          <li class="crumb home">
+            <a class="br-button circle" href="{{ item.url }}">
+              <span class="sr-only">{{ item.label }}</span>
+              <i class="fas fa-home"></i>
+            </a>
+          </li>
+        {% else %}
+          <li class="crumb" {% if item.is_active %}data-active="active"{% endif %}>
+            <i class="icon fas fa-chevron-right"></i>
+            {% if item.is_active %}
+              <span tabindex="0" aria-current="page">{{ item.label }}</span>
+            {% else %}
+              <a href="{{ item.url }}">{{ item.label }}</a>
+            {% endif %}
+          </li>
+        {% endif %}
+      {% endfor %}
+    </ol>
+  </nav>
+{% endif %}

@@ -1,0 +1,106 @@
+# Git Attributes - Otimização para Django GovBR Theme
+#
+# Este arquivo configura como o Git trata diferentes tipos de arquivos,
+# especialmente os assets do GovBR Design System.
+
+# ============================================================================
+# ASSETS DO GOVBR DS (Arquivos estáticos third-party)
+# ============================================================================
+
+# Arquivos minificados devem ser tratados como binários
+# Isso evita que o Git tente fazer merge ou diff neles
+*.min.js binary
+*.min.css binary
+*.min.js.map binary
+*.min.css.map binary
+
+# Fontes devem ser tratadas como binárias
+*.woff binary
+*.woff2 binary
+*.ttf binary
+*.eot binary
+*.otf binary
+
+# Imagens devem ser tratadas como binárias
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.gif binary
+*.ico binary
+*.svg binary
+*.webp binary
+
+# ============================================================================
+# NORMALIZAÇÃO DE LINHA
+# ============================================================================
+
+# Força LF para arquivos de texto em todos os sistemas operacionais
+# Isso garante consistência entre Windows, Mac e Linux
+* text=auto
+
+# Arquivos Python sempre com LF
+*.py text eol=lf
+*.pyi text eol=lf
+
+# Arquivos de configuração sempre com LF
+*.toml text eol=lf
+*.yaml text eol=lf
+*.yml text eol=lf
+*.json text eol=lf
+*.md text eol=lf
+*.txt text eol=lf
+*.ini text eol=lf
+*.cfg text eol=lf
+
+# Templates Django sempre com LF
+*.html text eol=lf
+*.xml text eol=lf
+
+# Arquivos CSS/JS não-minificados com LF
+*.css text eol=lf
+*.scss text eol=lf
+*.js text eol=lf
+
+# Shell scripts sempre com LF (necessário para Unix)
+*.sh text eol=lf
+*.bash text eol=lf
+
+# ============================================================================
+# ARQUIVOS ESPECIAIS
+# ============================================================================
+
+# Arquivos de lock devem ser tratados como texto
+package-lock.json text eol=lf
+yarn.lock text eol=lf
+poetry.lock text eol=lf
+uv.lock text eol=lf
+
+# Dockerfile sempre com LF
+Dockerfile text eol=lf
+*.dockerfile text eol=lf
+
+# Makefile e Justfile precisam de tabs
+Makefile text eol=lf
+justfile text eol=lf
+
+# ============================================================================
+# EXPORTAÇÃO (arquivos ignorados em git archive / releases)
+# ============================================================================
+
+# Arquivos de desenvolvimento não devem ir para releases
+.gitattributes export-ignore
+.gitignore export-ignore
+.editorconfig export-ignore
+.pre-commit-config.yaml export-ignore
+tox.ini export-ignore
+.bumpversion.toml export-ignore
+
+# Diretórios de desenvolvimento
+tests/ export-ignore
+.github/ export-ignore
+example_project/ export-ignore
+docs/ export-ignore
+
+# Arquivos de documentação de desenvolvimento
+CONTRIBUTING.md export-ignore
+DEPLOY.md export-ignore
